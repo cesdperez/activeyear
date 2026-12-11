@@ -1,4 +1,4 @@
-import { deflateRawSync } from 'node:zlib';
+import { crc32, deflateRawSync } from 'node:zlib';
 
 export interface ZipFixtureEntry {
 	name: string;
@@ -25,10 +25,12 @@ export function makeZip(entries: ZipFixtureEntry[], { zip64 = false, comment = '
 		const raw = new TextEncoder().encode(data);
 		const stored = method === 8 ? new Uint8Array(deflateRawSync(raw)) : raw;
 		const flags = encrypted ? 1 : 0;
+		const checksum = crc32(raw);
 		const local = bytes(30, (v) => {
 			v.setUint32(0, 0x04034b50, true);
 			v.setUint16(6, flags, true);
 			v.setUint16(8, method, true);
+			v.setUint32(14, checksum, true);
 			v.setUint32(18, stored.length, true);
 			v.setUint32(22, raw.length, true);
 			v.setUint16(26, nameBytes.length, true);
@@ -47,6 +49,7 @@ export function makeZip(entries: ZipFixtureEntry[], { zip64 = false, comment = '
 				v.setUint32(0, 0x02014b50, true);
 				v.setUint16(8, flags, true);
 				v.setUint16(10, method, true);
+				v.setUint32(16, checksum, true);
 				v.setUint32(20, zip64 ? MAX_32 : stored.length, true);
 				v.setUint32(24, zip64 ? MAX_32 : raw.length, true);
 				v.setUint16(28, nameBytes.length, true);
