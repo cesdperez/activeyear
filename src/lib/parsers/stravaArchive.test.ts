@@ -3,9 +3,8 @@ import { isOtherStravaArchiveCsv } from './stravaArchive.js';
 
 describe('other Strava archive CSVs', () => {
 	it.each([
-		'profile.csv',
 		'clubs.csv',
-		'Routes.CSV',
+		'Starred_Routes.CSV',
 		'global_challenges.csv',
 		'bikes (1).csv',
 		'shoes(2).csv'
@@ -13,12 +12,25 @@ describe('other Strava archive CSVs', () => {
 		expect(isOtherStravaArchiveCsv(name, 'a,b\n1,2')).toBe(true);
 	});
 
-	it.each(['scores.csv', 'activities.csv', 'my profile.csv', 'profile.json'])(
-		'does not match %s by its name',
-		(name) => {
-			expect(isOtherStravaArchiveCsv(name, 'a,b\n1,2')).toBe(false);
-		}
-	);
+	it.each([
+		'scores.csv',
+		'activities.csv',
+		'my profile.csv',
+		'clubs.json',
+		'profile.csv',
+		'orders.csv',
+		'contacts.csv',
+		'events.csv',
+		'routes.csv',
+		'goals.csv',
+		'media.csv',
+		'posts.csv',
+		'comments.csv',
+		'followers.csv',
+		'segments.csv'
+	])('does not match %s by its name', (name) => {
+		expect(isOtherStravaArchiveCsv(name, 'a,b\n1,2')).toBe(false);
+	});
 
 	it('recognises a renamed comments.csv by its header', () => {
 		expect(

@@ -1,45 +1,23 @@
 import { firstLine, readHeaderCells } from './csv.js';
 
-// Files Strava's "Download your account" archive holds next to activities.csv.
+// Files from Strava's "Download your account" archive whose names no other export uses.
+// Generic names such as profile, orders or comments match only through a header signature.
 const STRAVA_ARCHIVE_FILES = new Set([
-	'applications',
 	'bikes',
-	'blocks',
 	'clubs',
-	'comments',
-	'components',
 	'connected_apps',
-	'contacts',
 	'email_preferences',
-	'events',
-	'favorites',
-	'flags',
-	'followers',
-	'following',
-	'follows',
 	'general_preferences',
 	'global_challenges',
-	'goals',
 	'group_challenges',
 	'local_legend_segments',
-	'logins',
-	'media',
-	'memberships',
-	'messaging',
 	'mobile_device_identifiers',
-	'orders',
 	'partner_opt_outs',
-	'posts',
 	'privacy_zones',
-	'profile',
-	'reactions',
-	'routes',
-	'segments',
 	'shoes',
 	'social_settings',
 	'starred_routes',
 	'starred_segments',
-	'support_tickets',
 	'visibility_settings'
 ]);
 
