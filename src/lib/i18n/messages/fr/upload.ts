@@ -23,6 +23,8 @@ export const upload: typeof en = {
 		'Nous n’avons pas reconnu ce fichier. Importez le CSV des activités Garmin Connect ou activities.csv de votre export Strava en anglais, espagnol, allemand, français, italien, néerlandais ou portugais.',
 	stravaUnsupportedLanguage:
 		'Cet export Strava est dans une langue que nous ne savons pas encore lire. Réglez Strava en anglais, espagnol, allemand, français, italien, néerlandais ou portugais, demandez une nouvelle archive et importez son fichier activities.csv.',
+	stravaWrongCsv:
+		'Ce fichier vient de votre archive Strava, mais ne contient aucune activité. Importez activities.csv de la même archive, ou le .zip entier.',
 	unknown: 'Impossible de traiter le fichier.',
 	'invalid-date': 'la date est invalide',
 	'malformed-quotes': 'les guillemets ne correspondent pas',

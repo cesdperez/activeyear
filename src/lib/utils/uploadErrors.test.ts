@@ -168,6 +168,7 @@ describe('upload error copy', () => {
 		{ type: 'zip-missing-activities' },
 		{ type: 'unrecognised' },
 		{ type: 'strava-unsupported-language' },
+		{ type: 'strava-wrong-csv' },
 		{ type: 'unknown-failure' },
 		{ type: 'invalid-file' },
 		{ type: 'garmin-data-export' },

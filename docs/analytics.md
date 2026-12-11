@@ -13,6 +13,7 @@ Events and values:
   - `zip-missing-activities`: a zip without `activities.csv`
   - `unrecognised`: a CSV no parser recognises
   - `strava-unsupported-language`: a Strava export in a language the parser cannot read
+  - `strava-wrong-csv`: a CSV from the Strava archive other than `activities.csv`, matched by its file name or header (the name is never sent)
   - `rows-rejected`: no row could be read
   - `no-activities-in-year`: rows read, none in the target year
   - `invalid-saved-year`: a saved `.json` year that could not be loaded

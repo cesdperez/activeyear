@@ -118,6 +118,7 @@ export type UploadError =
 				| 'zip-missing-activities'
 				| 'unrecognised'
 				| 'strava-unsupported-language'
+				| 'strava-wrong-csv'
 				| 'unknown-failure';
 	  };
 

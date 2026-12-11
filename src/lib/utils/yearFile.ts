@@ -1,5 +1,6 @@
 import { parseActivityCsv } from '#lib/parsers/index.js';
-import type { GarminUnits, UploadError, YearFileResult } from '#lib/types/index.js';
+import { isOtherStravaArchiveCsv } from '#lib/parsers/stravaArchive.js';
+import type { GarminUnits, ParseError, UploadError, YearFileResult } from '#lib/types/index.js';
 import { cutShortFrom } from './cutShort.js';
 import { decodeText } from './decodeText.js';
 import { parseSavedYear } from './savedYear.js';
@@ -44,6 +45,13 @@ export async function readYearFile(file: File): Promise<YearFileText> {
 	return { type: 'read', name: file.name, content: decodeText(bytes) };
 }
 
+function unreadableCsvError(reason: ParseError['reason'], name: string, content: string) {
+	if (reason === 'strava-unsupported-language') return { type: reason } as const;
+	return {
+		type: isOtherStravaArchiveCsv(name, content) ? 'strava-wrong-csv' : 'unrecognised'
+	} as const;
+}
+
 export function isSavedYearFileName(name: string): boolean {
 	return name.toLowerCase().endsWith('.json');
 }
@@ -69,7 +77,10 @@ export function loadYearFile(
 	const result = parseActivityCsv(content, year, options);
 	const unreadable = result.errors.find((error) => error.type === 'unsupported-format');
 	if (unreadable) {
-		return { ...failed({ type: unreadable.reason ?? 'unrecognised' }), parseErrors: result.errors };
+		return {
+			...failed(unreadableCsvError(unreadable.reason, name, content)),
+			parseErrors: result.errors
+		};
 	}
 	if (result.activities.length === 0) {
 		const error = describeUnusableFile(result, year);

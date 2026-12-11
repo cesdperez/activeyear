@@ -64,6 +64,14 @@ describe('year file loading', () => {
 		});
 	});
 
+	it('asks for activities.csv when given another CSV from the Strava archive', () => {
+		expect(loadYearFile('clubs.csv', 'Club Name,Club Type\nRiders,cycling', year)).toMatchObject({
+			type: 'failed',
+			event: 'strava-wrong-csv',
+			error: { type: 'strava-wrong-csv' }
+		});
+	});
+
 	it.each([
 		['bad', 'rows-rejected'],
 		['2024-03-01 08:00:00', 'no-activities-in-year']

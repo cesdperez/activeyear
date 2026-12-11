@@ -20,6 +20,8 @@ export const upload = {
 		"We couldn't recognise this file. Upload the Activities CSV from Garmin Connect or activities.csv from your Strava account export in English, Spanish, German, French, Italian, Dutch or Portuguese.",
 	stravaUnsupportedLanguage:
 		"This Strava export is in a language we can't read yet. Set Strava to English, Spanish, German, French, Italian, Dutch or Portuguese, request a new archive, and upload its activities.csv.",
+	stravaWrongCsv:
+		'This file is from your Strava archive but holds no activities. Upload activities.csv from the same archive, or the whole .zip.',
 	unknown: 'Failed to parse file.',
 	'invalid-date': 'the date is not valid',
 	'malformed-quotes': 'the quote marks do not match',

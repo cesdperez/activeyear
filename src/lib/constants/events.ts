@@ -10,6 +10,7 @@ export const EVENT_VALUES = {
 		'zip-missing-activities',
 		'unrecognised',
 		'strava-unsupported-language',
+		'strava-wrong-csv',
 		'rows-rejected',
 		'no-activities-in-year',
 		'invalid-saved-year',

@@ -22,6 +22,8 @@ export const upload: typeof en = {
 		'Dit bestand is niet herkend. Upload de activiteiten-CSV van Garmin Connect of activities.csv uit je Strava-export in het Engels, Spaans, Duits, Frans, Italiaans, Nederlands of Portugees.',
 	stravaUnsupportedLanguage:
 		'Deze Strava-export is in een taal die we nog niet kunnen lezen. Stel Strava in op Engels, Spaans, Duits, Frans, Italiaans, Nederlands of Portugees, vraag een nieuw archief aan en upload de activities.csv daaruit.',
+	stravaWrongCsv:
+		'Dit bestand komt uit je Strava-archief, maar bevat geen activiteiten. Upload activities.csv uit hetzelfde archief, of de hele .zip.',
 	unknown: 'Bestand kon niet worden verwerkt.',
 	'invalid-date': 'de datum is ongeldig',
 	'malformed-quotes': 'de aanhalingstekens komen niet overeen',

@@ -82,6 +82,8 @@ export function uploadErrorMessage(error: UploadError, locale: Locale): string {
 			return m.unrecognised;
 		case 'strava-unsupported-language':
 			return m.stravaUnsupportedLanguage;
+		case 'strava-wrong-csv':
+			return m.stravaWrongCsv;
 		case 'unknown-failure':
 			return m.unknown;
 		case 'rows-rejected':
