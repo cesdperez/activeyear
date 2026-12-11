@@ -7,7 +7,7 @@ export const upload: typeof en = {
 	metric: 'Métrique',
 	imperial: 'Impérial',
 	otherFile: 'Importer un autre fichier',
-	drop: 'Déposez votre CSV Garmin ou Strava ici',
+	drop: 'Déposez votre CSV Garmin ou votre .zip Strava ici',
 	browse: 'ou cliquez pour parcourir',
 	saved: 'Année déjà enregistrée ? Déposez le fichier .json',
 	privacy: 'Vos données ne quittent jamais ce navigateur',

@@ -5,7 +5,7 @@ export const upload = {
 	metric: 'Metric',
 	imperial: 'Imperial',
 	otherFile: 'Upload a different file',
-	drop: 'Drop your Garmin or Strava CSV here',
+	drop: 'Drop your Garmin CSV or Strava .zip here',
 	browse: 'or click to browse',
 	saved: 'Saved your year before? Drop the .json file',
 	privacy: 'Your data never leaves this browser',

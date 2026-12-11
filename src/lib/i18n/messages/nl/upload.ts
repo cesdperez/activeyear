@@ -7,7 +7,7 @@ export const upload: typeof en = {
 	metric: 'Metrisch',
 	imperial: 'Imperiaal',
 	otherFile: 'Een ander bestand uploaden',
-	drop: 'Sleep je Garmin- of Strava-CSV hierheen',
+	drop: 'Sleep je Garmin-CSV of je Strava-archief (.zip) hierheen',
 	browse: 'of klik om te bladeren',
 	saved: 'Je jaar al opgeslagen? Sleep het .json-bestand hierheen',
 	privacy: 'Je gegevens verlaten deze browser nooit',

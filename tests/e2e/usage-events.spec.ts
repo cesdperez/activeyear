@@ -53,6 +53,51 @@ test('records upload errors', async ({ page }) => {
 		.toEqual([{ event: 'upload_error', value: 'invalid-extension' }]);
 });
 
+test('records another Strava archive CSV as its own upload error', async ({ page }) => {
+	const payloads: string[] = [];
+	await page.route('**/api/event', async (route) => {
+		payloads.push(route.request().postData() ?? '');
+		await route.fulfill({ status: 204 });
+	});
+
+	await gotoUpload(page);
+	await page.locator('input[type="file"]').setInputFiles({
+		name: 'clubs.csv',
+		mimeType: 'text/csv',
+		buffer: Buffer.from('Club Name,Club Type\nRiders,cycling')
+	});
+	await expect
+		.poll(() => payloads.map((payload) => JSON.parse(payload)))
+		.toEqual([{ event: 'upload_error', value: 'strava-wrong-csv' }]);
+});
+
+test('records each kind of client error once, without its message', async ({ page }) => {
+	const payloads: string[] = [];
+	await page.route('**/api/event', async (route) => {
+		payloads.push(route.request().postData() ?? '');
+		await route.fulfill({ status: 204 });
+	});
+
+	await gotoUpload(page);
+	// Errors thrown by evaluated code reach the page muted, like a cross-origin script, so dispatch the events.
+	// Polling repeats them until the client hooks run, and repeats must not send again.
+	await expect
+		.poll(async () => {
+			await page.evaluate(() => {
+				window.dispatchEvent(new ErrorEvent('error', { error: new Error('private detail') }));
+				window.dispatchEvent(new ErrorEvent('error', { message: 'Script error.', error: null }));
+				void Promise.reject(new Error('private detail'));
+			});
+			return payloads
+				.map((payload) => JSON.parse(payload))
+				.sort((a, b) => a.value.localeCompare(b.value));
+		})
+		.toEqual([
+			{ event: 'client_error', value: 'uncaught' },
+			{ event: 'client_error', value: 'unhandled-rejection' }
+		]);
+});
+
 test('records support link placements in order', async ({ page }) => {
 	const payloads: string[] = [];
 	await page.route('**/api/event', async (route) => {

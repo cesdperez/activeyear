@@ -1,6 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { test, expect, type Locator, type Page } from '@playwright/test';
 import { MIN_UPLOAD_LOADING_MS, TARGET_YEAR } from '../../src/lib/constants/time.js';
 import { UPLOAD_ZONE_ID } from '../../src/lib/constants/dom.js';
+import { makeZip } from '../../src/lib/utils/zipFixture.js';
 import {
 	chooseMetric,
 	DASHBOARD_HEADING,
@@ -162,7 +164,7 @@ test.describe('Upload Flow', () => {
 		await expect(page.getByRole('heading', { name: 'ActiveYear' })).toBeVisible();
 		await expect(page.getByText(`${DASHBOARD_HEADING} in Sport`)).toBeVisible();
 
-		await expect(page.getByText('Drop your Garmin or Strava CSV here')).toBeVisible();
+		await expect(page.getByText('Drop your Garmin CSV or Strava .zip here')).toBeVisible();
 		await expect(page.getByText('Your data never leaves this browser')).toBeVisible();
 	});
 
@@ -225,6 +227,23 @@ test.describe('Upload Flow', () => {
 		await expect(page.getByRole('heading', { name: DASHBOARD_HEADING })).toBeVisible();
 	});
 
+	test('imports activities.csv from a Strava export zip', async ({ page }) => {
+		const zip = makeZip([
+			{ name: 'export_123/profile.csv', data: 'Athlete ID,Email Address\n1,a@b.c' },
+			{ name: 'export_123/activities.csv', data: readFileSync(STRAVA_CSV, 'utf8') }
+		]);
+		await gotoUpload(page);
+		await page.locator('input[type="file"]').setInputFiles({
+			name: 'export_123.zip',
+			mimeType: 'application/zip',
+			buffer: Buffer.from(await zip.arrayBuffer())
+		});
+		await expect(page.getByRole('heading', { name: DASHBOARD_HEADING })).toBeVisible({
+			timeout: 10000
+		});
+		await expect(page.getByTestId('main-stats').getByText('60.9km')).toBeVisible();
+	});
+
 	test('imports a Spanish Garmin export', async ({ page }) => {
 		await gotoUpload(page);
 		await uploadFile(
@@ -274,7 +293,7 @@ test.describe('Upload Flow', () => {
 
 		await page.getByRole('button', { name: 'Back to start' }).click();
 
-		await expect(page.getByText('Drop your Garmin or Strava CSV here')).toBeVisible();
+		await expect(page.getByText('Drop your Garmin CSV or Strava .zip here')).toBeVisible();
 	});
 
 	test('shows an upload error as soon as the file is read', async ({ page }) => {
@@ -348,7 +367,7 @@ test.describe('Upload Flow', () => {
 		expect(await isFileDragCancelled(heading, 'dragover')).toBe(true);
 		expect(await isFileDragCancelled(heading, 'drop')).toBe(true);
 
-		await expect(page.getByText('Drop your Garmin or Strava CSV here')).toBeVisible();
+		await expect(page.getByText('Drop your Garmin CSV or Strava .zip here')).toBeVisible();
 		await expect(page.getByRole('status')).toBeEmpty();
 	});
 
@@ -369,7 +388,7 @@ test.describe('Upload Flow', () => {
 
 test.describe('Upload accessibility', () => {
 	const uploadZone = (page: Page) =>
-		page.getByRole('button', { name: /Drop your Garmin or Strava CSV here/ });
+		page.getByRole('button', { name: /Drop your Garmin CSV or Strava .zip here/ });
 	const demoButton = (page: Page) => page.getByRole('button', { name: /demo data/ });
 
 	test('Space on the upload zone opens the file picker', async ({ page }) => {
