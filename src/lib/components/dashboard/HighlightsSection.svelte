@@ -21,8 +21,6 @@
 	let query = $state('');
 	let open = $state(false);
 	let announcement = $state('');
-	// Survives edits that turn the preset into 'custom', so the climbs stay visible while tweaking.
-	let rankedByClimb = $state(highlightsStore.highlightPreset === 'climbs');
 	let searchInput = $state<HTMLInputElement>();
 	let searchWrapper = $state<HTMLDivElement>();
 	let list = $state<HTMLOListElement>();
@@ -105,10 +103,7 @@
 				<button
 					aria-pressed={highlightsStore.highlightPreset === preset}
 					disabled={exportLock.isExporting}
-					onclick={() => {
-						highlightsStore.applyHighlightPreset(preset);
-						rankedByClimb = preset === 'climbs';
-					}}
+					onclick={() => highlightsStore.applyHighlightPreset(preset)}
 				>
 					{i18n.m.dashboard.presets[preset].label}
 				</button>
@@ -236,7 +231,7 @@
 			{#each highlightsStore.highlights as activity, i (activity)}<HighlightItem
 					{activity}
 					unit={exportSettings.unit}
-					showElevation={rankedByClimb}
+					showElevation={highlightsStore.rankedByClimb}
 					onremove={() => remove(activity, i)}
 				/>{/each}
 		</ol>

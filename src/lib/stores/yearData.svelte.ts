@@ -1,4 +1,4 @@
-import type { Activity, ActivitySource, LoadedYear } from '#lib/types/index.js';
+import type { Activity, ActivityType, ActivitySource, LoadedYear } from '#lib/types/index.js';
 import { TARGET_YEAR } from '#lib/constants/time.js';
 import { daysElapsed, daysInYear, isYearRunning } from '#lib/utils/date.js';
 import {
@@ -11,7 +11,14 @@ import { serializeSavedYear } from '#lib/utils/savedYear.js';
 
 class YearData {
 	// Raw because the list is only ever replaced whole, and the derived stats read every activity.
-	#activities = $state.raw<Activity[]>([]);
+	#allActivities = $state.raw<Activity[]>([]);
+	#availableSports = $derived([...new Set(this.#allActivities.map((activity) => activity.type))]);
+	#selectedSports = $state.raw<ActivityType[]>([]);
+	#activities = $derived(
+		this.#selectedSports.length
+			? this.#allActivities.filter((activity) => this.#selectedSports.includes(activity.type))
+			: this.#allActivities
+	);
 	#source = $state<ActivitySource | null>(null);
 	#cutShort = $state<Date | null>(null);
 	#loadedAt = $state<Date | null>(null);
@@ -32,6 +39,19 @@ class YearData {
 
 	get daysCounted() {
 		return this.#daysCounted;
+	}
+
+	get availableSports() {
+		return this.#availableSports;
+	}
+
+	get selectedSports() {
+		return this.#selectedSports;
+	}
+
+	setSports(sports: ActivityType[]) {
+		const selected = this.#availableSports.filter((sport) => sports.includes(sport));
+		this.#selectedSports = selected.length === this.#availableSports.length ? [] : selected;
 	}
 
 	get activities() {
@@ -63,21 +83,23 @@ class YearData {
 	}
 
 	load({ activities, source, cutShort, loadedAt }: LoadedYear) {
-		this.#activities = activities;
+		this.#selectedSports = [];
+		this.#allActivities = activities;
 		this.#source = source;
 		this.#cutShort = cutShort;
 		this.#loadedAt = loadedAt;
 	}
 
 	reset() {
-		this.#activities = [];
+		this.#selectedSports = [];
+		this.#allActivities = [];
 		this.#source = null;
 		this.#cutShort = null;
 		this.#loadedAt = null;
 	}
 
 	savedYearJson() {
-		return serializeSavedYear(this.#activities, this.#source, TARGET_YEAR, this.#cutShort);
+		return serializeSavedYear(this.#allActivities, this.#source, TARGET_YEAR, this.#cutShort);
 	}
 }
 

@@ -2,6 +2,7 @@
 	import type { Theme } from '#lib/types/index.js';
 	import type { Snippet } from 'svelte';
 	import { i18n } from '#lib/i18n/i18n.svelte.js';
+	import { yearData } from '#lib/stores/yearData.svelte.js';
 	import { TARGET_YEAR } from '#lib/constants/time.js';
 	import { nameFontSize } from '#lib/utils/export.js';
 	import Logotype from '#lib/components/Logotype.svelte';
@@ -18,6 +19,9 @@
 
 	const season = $derived(
 		(yearSoFar ? i18n.m.export.seasonSoFar : i18n.m.export.season)(TARGET_YEAR)
+	);
+	const sports = $derived(
+		yearData.selectedSports.map((type) => i18n.m.common.sports[type]).join(' · ')
 	);
 	const owner = $derived(i18n.m.export.owner(userName));
 	const longestWord = $derived(Math.max(...owner.split(/\s+/).map((word) => word.length)));
@@ -38,7 +42,14 @@
 			<p class="season card-label" style:--season-chars={season.length}>{season}</p>
 		</div>
 	</div>
-	<div class="mt-12 flex items-end justify-between gap-10">
+	{#if sports}
+		<div class="@container flex h-12 items-center">
+			<p class="sport-list text-[var(--color-accent)]" style:--characters={sports.length}>
+				{sports}
+			</p>
+		</div>
+	{/if}
+	<div class="flex items-end justify-between gap-10" class:mt-12={!sports}>
 		<div class="@container min-w-0 flex-1">
 			{#if userName}
 				<p
@@ -57,6 +68,13 @@
 </header>
 
 <style>
+	.sport-list {
+		font-size: min(28px, max(150cqi / var(--characters), min(21px, 260cqi / var(--characters))));
+		font-weight: 700;
+		line-height: 1.05;
+		text-wrap: balance;
+	}
+
 	/* One row beside the wordmarks: a long translation shrinks instead of wrapping. */
 	:global(.export-card) .season {
 		color: var(--color-accent);

@@ -77,10 +77,13 @@
 	}}
 />
 
-<div bind:this={container} class="relative">
+<div bind:this={container} class="relative shrink-0">
 	<button
 		bind:this={button}
-		class="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 text-xs font-semibold text-[var(--color-text-muted)] transition-colors duration-150 hover:border-[var(--color-text-dim)] hover:text-[var(--color-text-primary)]"
+		class="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-surface)] {uploadStore.status ===
+		'ready'
+			? 'px-1 sm:px-3'
+			: 'px-3'} text-xs font-semibold text-[var(--color-text-muted)] transition-colors duration-150 hover:border-[var(--color-text-dim)] hover:text-[var(--color-text-primary)]"
 		aria-label={i18n.m.picker.languageButton(i18n.locale.toUpperCase(), LOCALE_NAMES[i18n.locale])}
 		aria-haspopup="menu"
 		aria-expanded={open}
@@ -92,7 +95,10 @@
 			}
 		}}
 	>
-		<Globe class="h-5 w-5" aria-hidden="true" />{i18n.locale.toUpperCase()}
+		<Globe
+			class={uploadStore.status === 'ready' ? 'hidden h-5 w-5 sm:block' : 'h-5 w-5'}
+			aria-hidden="true"
+		/>{i18n.locale.toUpperCase()}
 	</button>
 	{#if open}
 		<div

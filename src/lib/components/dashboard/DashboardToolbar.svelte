@@ -4,6 +4,8 @@
 	import { exportSettings } from '#lib/stores/exportSettings.svelte.js';
 	import { exportLock } from '#lib/stores/exportLock.svelte.js';
 	import type { Unit } from '#lib/types/index.js';
+	import { yearData } from '#lib/stores/yearData.svelte.js';
+	import ActivityFilter from './ActivityFilter.svelte';
 	import { Confetti } from 'phosphor-svelte';
 
 	const units: { unit: Unit; label: string }[] = [
@@ -12,8 +14,11 @@
 	];
 </script>
 
-<div class="flex items-center gap-2">
-	<div role="group" aria-label={i18n.m.dashboard.distanceUnit} class="segmented">
+<div class="flex min-w-0 flex-1 items-center justify-end gap-1 sm:gap-2">
+	{#if yearData.availableSports.length > 1}
+		<ActivityFilter />
+	{/if}
+	<div role="group" aria-label={i18n.m.dashboard.distanceUnit} class="segmented shrink-0">
 		{#each units as { unit, label } (unit)}
 			<button
 				aria-pressed={exportSettings.unit === unit}
@@ -27,7 +32,7 @@
 	<!-- Confetti never falls under reduced motion, so a toggle there would do nothing. -->
 	{#if !prefersReducedMotion.current}
 		<button
-			class="grid h-11 w-11 place-items-center rounded-[var(--radius-control)] transition-colors duration-150 {exportSettings.confettiEnabled
+			class="grid h-11 w-11 shrink-0 place-items-center rounded-[var(--radius-control)] transition-colors duration-150 {exportSettings.confettiEnabled
 				? 'text-[var(--color-accent)]'
 				: 'text-[var(--color-text-dim)] hover:text-[var(--color-text-primary)]'}"
 			onclick={() => (exportSettings.confettiEnabled = !exportSettings.confettiEnabled)}

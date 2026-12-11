@@ -7,6 +7,7 @@ import {
 	SAMPLE_CSV,
 	garminCsv,
 	gotoUpload,
+	showSlide,
 	soFarCsv,
 	uploadCsv
 } from './helpers.js';
@@ -15,9 +16,7 @@ const DAYS_IN_TARGET_YEAR =
 	(Date.UTC(TARGET_YEAR + 1, 0, 1) - Date.UTC(TARGET_YEAR, 0, 1)) / 86_400_000;
 
 async function openDemo(page: Page): Promise<void> {
-	// After the season, so the demo is its whole fixed year.
-	await page.clock.setFixedTime(new Date(TARGET_YEAR + 1, 0, 15));
-	await page.goto('/');
+	await gotoUpload(page);
 	await page.getByRole('button', { name: /demo data/i }).click();
 	await expect(page.getByRole('heading', { name: DASHBOARD_HEADING })).toBeVisible();
 }
@@ -353,8 +352,7 @@ test('clicking the sport metric below Back to start selects it', async ({ page }
 for (const width of [390, 1440]) {
 	test(`section headings clear Back to start on focus at ${width}px`, async ({ page }) => {
 		await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
-		await page.goto('/');
-		await page.getByRole('button', { name: /demo data/i }).click();
+		await openDemo(page);
 		const back = page.getByRole('button', { name: 'Back to start' });
 		for (const [heading, control] of [
 			[
@@ -517,4 +515,44 @@ test.describe('with motion', () => {
 		await page.getByTestId('demo-data').filter({ visible: true }).click();
 		await expect(confetti).toHaveAttribute('aria-pressed', 'false');
 	});
+});
+
+test('the fixed activity filter updates totals, highlights and cards on mobile', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 375, height: 812 });
+	await uploadCsv(
+		page,
+		garminCsv([
+			{ title: 'Morning run' },
+			{ title: 'Hill ride', type: 'Cycling', distance: '30.0' },
+			{ title: 'Evening walk', type: 'Walking', distance: '5.0' }
+		])
+	);
+	const banner = page.getByRole('banner');
+	const trigger = banner.locator('button[aria-expanded]').filter({ hasText: 'All activities' });
+	const picker = banner.getByRole('group', { name: 'By sport' });
+	const headline = page.getByTestId('headline-value');
+	const card = page.locator('#export-card');
+	await expect(headline).toHaveText('45.0km');
+	await card.scrollIntoViewIfNeeded();
+	await expect(trigger).toBeInViewport();
+	await trigger.click();
+	await picker.getByRole('button', { name: 'Running' }).click();
+	await expect(headline).toHaveText('10.0km');
+	await expect(card.getByText('Running', { exact: true }).first()).toBeAttached();
+	await expect(page.getByText('Hill ride', { exact: true })).toHaveCount(0);
+	await picker.getByRole('button', { name: 'Cycling' }).click();
+	await expect(headline).toHaveText('40.0km');
+	await expect(card).toContainText(/Running · Cycling|Cycling · Running/);
+	await page.keyboard.press('Escape');
+	await expect(picker).toBeHidden();
+	for (const slide of [1, 2]) {
+		await showSlide(page, slide);
+		await expect(card).toContainText(/Running · Cycling|Cycling · Running/);
+	}
+	await banner.getByRole('button', { name: /Running/ }).click();
+	await picker.getByRole('button', { name: 'All activities' }).click();
+	await expect(headline).toHaveText('45.0km');
+	await expect(card).not.toContainText(/Running · Cycling|Cycling · Running/);
 });

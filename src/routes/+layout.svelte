@@ -42,6 +42,7 @@
 	import '../app.css';
 
 	import { onMount } from 'svelte';
+	import { scrollY } from 'svelte/reactivity/window';
 	import { page } from '$app/state';
 	import { i18n } from '#lib/i18n/i18n.svelte.js';
 	import LanguagePicker from '#lib/components/LanguagePicker.svelte';
@@ -54,6 +55,8 @@
 	import { inlinedFontFaceCss, loadAppFonts } from '#lib/utils/fonts.js';
 
 	let { children } = $props();
+	const dashboard = $derived(uploadStore.status === 'ready');
+	const scrolled = $derived((scrollY.current ?? 0) > 0);
 
 	$effect(() => {
 		document.documentElement.lang = i18n.locale;
@@ -69,15 +72,16 @@
 
 {#if page.route.id !== '/[[lang=locale]]/404'}
 	<MetaTags />
-	<header>
-		{#if uploadStore.status === 'ready'}
-			<!-- Fixed, unlike the bar on the right, so the way back stays in reach from anywhere on the dashboard. -->
-			<div class="fixed top-4 left-4 z-30 flex h-11 items-center md:left-8"><BackToStart /></div>
+	<header
+		class={dashboard
+			? `fixed inset-x-0 top-0 z-30 flex h-[68px] items-center gap-1 border-b bg-[var(--color-surface)] px-2 sm:gap-2 sm:px-4 md:px-8 ${scrolled ? 'border-[var(--color-border)]' : 'border-transparent'}`
+			: 'absolute top-4 right-4 z-20 md:right-8'}
+	>
+		{#if dashboard}
+			<BackToStart />
+			<DashboardToolbar />
 		{/if}
-		<div class="absolute top-4 right-4 z-20 flex items-center gap-2 md:right-8">
-			{#if uploadStore.status === 'ready'}<DashboardToolbar />{/if}
-			<LanguagePicker />
-		</div>
+		<LanguagePicker />
 	</header>
 {/if}
 

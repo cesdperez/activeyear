@@ -2,6 +2,7 @@ import { plural } from '#lib/i18n/plural.js';
 import type { dashboard as en } from '../en/dashboard.js';
 
 export const dashboard: typeof en = {
+	allActivities: 'Todas las actividades',
 	backToStart: 'Volver al inicio',
 	supportExport: '¿Te gustó tu resumen? ActiveYear es gratis y lo hace una sola persona.',
 	cutShort: (date: string) =>

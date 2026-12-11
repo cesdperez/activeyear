@@ -1,3 +1,4 @@
+import { SvelteMap } from 'svelte/reactivity';
 import type { Activity, HighlightPreset } from '#lib/types/index.js';
 import { HIGHLIGHTS_LIMIT } from '#lib/constants/export.js';
 import { HIGHLIGHT_SEARCH_LIMIT } from '#lib/constants/highlights.js';
@@ -11,9 +12,17 @@ import {
 import { yearData } from './yearData.svelte.js';
 
 class HighlightsStore {
-	#highlights = $state.raw<Activity[]>([]);
-	#highlightPreset = $state<HighlightPreset | 'custom'>('longest');
+	#customPicks = new SvelteMap<string, { activities: Activity[]; rankedByClimb: boolean }>();
+	#scope = $derived(yearData.selectedSports.join(','));
+	#preset = $state<HighlightPreset>('longest');
 	#highlightPresets = $derived(availablePresets(yearData.activities));
+	#activePreset = $derived(
+		this.#highlightPresets.includes(this.#preset) ? this.#preset : 'longest'
+	);
+	#highlights = $derived(
+		this.#customPicks.get(this.#scope)?.activities ??
+			presetHighlights(yearData.activities, this.#activePreset)
+	);
 	#searchTexts = $derived(yearData.activities.map((activity) => activitySearchText(activity)));
 
 	get highlights() {
@@ -21,11 +30,19 @@ class HighlightsStore {
 	}
 
 	get highlightPreset() {
-		return this.#highlightPreset;
+		return this.#customPicks.has(this.#scope) ? 'custom' : this.#activePreset;
 	}
 
 	get highlightPresets() {
 		return this.#highlightPresets;
+	}
+
+	get rankedByClimb() {
+		return this.#customPicks.get(this.#scope)?.rankedByClimb ?? this.#activePreset === 'climbs';
+	}
+
+	#savePicks(activities: Activity[]) {
+		this.#customPicks.set(this.#scope, { activities, rankedByClimb: this.rankedByClimb });
 	}
 
 	get canAddHighlight() {
@@ -33,21 +50,19 @@ class HighlightsStore {
 	}
 
 	applyHighlightPreset(preset: HighlightPreset) {
-		this.#highlights = presetHighlights(yearData.activities, preset);
-		this.#highlightPreset = preset;
+		this.#customPicks.delete(this.#scope);
+		this.#preset = preset;
 	}
 
 	addHighlight(activity: Activity) {
 		if (!this.canAddHighlight || this.isHighlight(activity)) return;
-		this.#highlights = [...this.#highlights, activity].sort(
-			(a, b) => a.date.getTime() - b.date.getTime()
+		this.#savePicks(
+			[...this.#highlights, activity].sort((a, b) => a.date.getTime() - b.date.getTime())
 		);
-		this.#highlightPreset = 'custom';
 	}
 
 	removeHighlight(activity: Activity) {
-		this.#highlights = this.#highlights.filter((item) => item !== activity);
-		this.#highlightPreset = 'custom';
+		this.#savePicks(this.#highlights.filter((item) => item !== activity));
 	}
 
 	isHighlight(activity: Activity): boolean {
@@ -59,8 +74,8 @@ class HighlightsStore {
 	}
 
 	reset() {
-		this.#highlights = [];
-		this.#highlightPreset = 'longest';
+		this.#customPicks.clear();
+		this.#preset = 'longest';
 	}
 }
 

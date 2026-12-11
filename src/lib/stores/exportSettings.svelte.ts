@@ -22,9 +22,19 @@ class ExportSettings {
 	#theme = $state<Theme>(initialTheme());
 	userPfp = $state<string | null>(null);
 	confettiEnabled = $state<boolean>(false);
-	summaryMetric = $state<SummaryMetric>('distance');
-	#unit = $state<Unit>('km');
+	unit = $state<Unit>('km');
 	breakdownMetric = $state<BreakdownMetric>('count');
+	#preferredMetric = $state<SummaryMetric>('distance');
+
+	get summaryMetric() {
+		return yearData.stats
+			? summaryMetricWithValue(yearData.stats, this.#preferredMetric, this.unit)
+			: this.#preferredMetric;
+	}
+
+	set summaryMetric(metric: SummaryMetric) {
+		this.#preferredMetric = metric;
+	}
 
 	get theme() {
 		return this.#theme;
@@ -41,22 +51,8 @@ class ExportSettings {
 		}
 	}
 
-	get unit() {
-		return this.#unit;
-	}
-
-	set unit(unit: Unit) {
-		this.#unit = unit;
-		this.focusStatWithValue();
-	}
-
 	get displayName() {
 		return this.#displayName;
-	}
-
-	focusStatWithValue() {
-		if (yearData.stats)
-			this.summaryMetric = summaryMetricWithValue(yearData.stats, this.summaryMetric, this.#unit);
 	}
 }
 

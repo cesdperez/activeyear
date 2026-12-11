@@ -1,6 +1,7 @@
 import { plural } from '#lib/i18n/plural.js';
 
 export const dashboard = {
+	allActivities: 'All activities',
 	backToStart: 'Back to start',
 	supportExport: 'Enjoyed your recap? ActiveYear is free and made by one person.',
 	cutShort: (date: string) =>

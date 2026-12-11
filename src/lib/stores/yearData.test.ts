@@ -43,6 +43,29 @@ describe('yearData', () => {
 		}
 	});
 
+	it('keeps the saved year and custom picks intact across sport changes', async () => {
+		const csv = [
+			'Activity Type,Date,Title,Distance,Calories,Time,Total Ascent',
+			`Running,${TARGET_YEAR}-03-01 08:00:00,Run,10,600,00:50:00,100`,
+			`Cycling,${TARGET_YEAR}-03-02 08:00:00,Ride,20,600,01:00:00,200`
+		].join('\n');
+		await uploadStore.processFile(csvFile(csv));
+		uploadStore.chooseGarminUnits('metric');
+		const saved = yearData.savedYearJson();
+		const [run, ride] = yearData.activities;
+		highlightsStore.removeHighlight(run);
+		yearData.setSports(['running']);
+		expect(yearData.savedYearJson()).toBe(saved);
+		expect(highlightsStore.highlights).toEqual([run]);
+		highlightsStore.removeHighlight(run);
+		yearData.setSports([]);
+		expect(highlightsStore.highlights).toEqual([ride]);
+		yearData.setSports(['running']);
+		expect(highlightsStore.highlights).toEqual([]);
+		uploadStore.reset();
+		expect(yearData.selectedSports).toEqual([]);
+	});
+
 	it('derives stats and highlights from the demo activities', () => {
 		uploadStore.loadDemoData();
 		const demoActivities = demoYear(new Date()).activities;

@@ -122,8 +122,7 @@ class UploadStore {
 	}
 	#load(loadedYear: LoadedYear) {
 		yearData.load(loadedYear);
-		highlightsStore.applyHighlightPreset('longest');
-		exportSettings.focusStatWithValue();
+		highlightsStore.reset();
 		this.#status = 'ready';
 	}
 	#fail(type: EventValue<'upload_error'>, message: UploadError, parseErrors?: ParseError[]) {
