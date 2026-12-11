@@ -183,6 +183,17 @@ describe('upload', () => {
 		expect(uploadStore.skippedRowCount).toBe(1);
 	});
 
+	it('drops the skipped rows of the previous file when the next one cannot be read', async () => {
+		const content = `${garminCsv(`${TARGET_YEAR}-03-01 08:00:00`)}\nRunning,bad,Run,10.0,600,00:50:00,100`;
+		await uploadStore.processFile(csvFile(content));
+		uploadStore.chooseGarminUnits('metric');
+
+		await uploadStore.processFile(new File(['x'], 'activities.txt'));
+
+		expect(uploadStore.status).toBe('error');
+		expect(uploadStore.skippedRowCount).toBe(0);
+	});
+
 	it('reports no skipped rows for the demo', () => {
 		uploadStore.loadDemoData();
 

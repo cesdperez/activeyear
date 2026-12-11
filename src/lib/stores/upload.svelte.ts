@@ -60,6 +60,7 @@ class UploadStore {
 		this.#pending = null;
 		this.#status = 'parsing';
 		this.#error = null;
+		this.#parseErrors = [];
 
 		try {
 			const read = await readYearFile(file);
@@ -125,7 +126,6 @@ class UploadStore {
 		exportSettings.focusStatWithValue();
 		this.#status = 'ready';
 	}
-	// Leaves parseErrors untouched when none are given, matching the CSV-extension and thrown-error paths.
 	#fail(type: EventValue<'upload_error'>, message: UploadError, parseErrors?: ParseError[]) {
 		track('upload_error', type);
 		this.#status = 'error';
