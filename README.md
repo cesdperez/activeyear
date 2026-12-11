@@ -23,7 +23,7 @@ For Garmin Connect:
 3. Scroll until every activity loads.
 4. Select **Export CSV**.
 
-For Strava, use `activities.csv` from your account export.
+For Strava, use the `.zip` of your account export, or `activities.csv` from inside it.
 
 Drop the file into ActiveYear. Pick a theme, units, headline stat, name, and photo. Download the cards.
 

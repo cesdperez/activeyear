@@ -11,12 +11,13 @@ export const meta: typeof en = {
 		bullets: [
 			'Werkt in elke moderne browser op een computer. Geen installatie, account of login nodig.',
 			'De CSV wordt in de browser verwerkt en geanalyseerd. De activiteitsgegevens worden nooit naar een server geüpload.',
-			'Invoer: de activiteiten-CSV van Garmin Connect of activities.csv uit een Strava-accountexport, in het Engels, Spaans, Duits, Frans, Italiaans, Nederlands of Portugees.',
+			'Invoer: de activiteiten-CSV van Garmin Connect of een Strava-accountexport (de .zip of de activities.csv daaruit), in het Engels, Spaans, Duits, Frans, Italiaans, Nederlands of Portugees.',
 			'Uitvoer: een dashboard en drie deelbare PNG-kaarten van 1080 × 1920 in zes stijlen: Neon, Minimal, Retro, Classic, Synthwave en Lightmile.',
 			'Opslaan: het dashboard kan het verwerkte jaar als .json-bestand downloaden. Sleep dit naar het uploadvak om het overzicht opnieuw te openen.',
 			'Op de startpagina staat een demo met voorbeeldgegevens.'
 		],
-		open: (url: string) => `Open ${url} en sleep het CSV-bestand naar het uploadvak.`,
+		open: (url: string) =>
+			`Open ${url} en sleep het CSV-bestand of de Strava-.zip naar het uploadvak.`,
 		download: 'Kies een thema, voeg een naam toe en download de kaarten.',
 		garminHeading: 'Zo gebruik je Garmin Connect',
 		stravaHeading: 'Zo verkrijg je je Strava-gegevens',

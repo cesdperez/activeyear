@@ -19,7 +19,7 @@ Events and values:
   - `no-activities-in-year`: rows read, none in the target year
   - `invalid-saved-year`: a saved `.json` year that could not be loaded
   - `read-failed`: the browser could not read the file
-  - Data from before these values used `unsupported-file-type` (now `invalid-extension` and the zip values) and `unsupported-format` (now `unrecognised` and `strava-unsupported-language`). The endpoint still accepts both from older open tabs.
+  - Data from before these values used `unsupported-file-type` (now `invalid-extension` and the zip values) and `unsupported-format` (now `unrecognised`, `strava-unsupported-language` and `strava-wrong-csv`). The endpoint still accepts both from older open tabs.
 - `theme_selected`: theme
 - `export`: theme
 - `more_stats_opened`

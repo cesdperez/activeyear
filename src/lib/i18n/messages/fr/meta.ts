@@ -11,12 +11,13 @@ export const meta: typeof en = {
 		bullets: [
 			'Fonctionne dans tout navigateur moderne sur ordinateur. Sans installation, compte ni connexion.',
 			'Le CSV est traité et analysé dans le navigateur. Les données d’activité ne sont jamais envoyées à un serveur.',
-			'Entrée : le CSV des activités Garmin Connect ou activities.csv d’une exportation Strava, en anglais, espagnol, allemand, français, italien, néerlandais ou portugais.',
+			'Entrée : le CSV des activités Garmin Connect ou une exportation Strava (le .zip ou son fichier activities.csv), en anglais, espagnol, allemand, français, italien, néerlandais ou portugais.',
 			'Résultat : un tableau de bord et trois cartes PNG de 1080 × 1920 à partager, en six styles : Neon, Minimal, Retro, Classic, Synthwave et Lightmile.',
 			'Enregistrement : le tableau de bord permet de télécharger l’année traitée en fichier .json, qui rouvre le bilan lorsqu’il est déposé dans la zone de chargement.',
 			'Une démonstration avec des données fictives est disponible sur la page d’accueil.'
 		],
-		open: (url: string) => `Ouvrez ${url} et déposez le fichier CSV dans la zone de chargement.`,
+		open: (url: string) =>
+			`Ouvrez ${url} et déposez le fichier CSV ou le .zip Strava dans la zone de chargement.`,
 		download: 'Choisissez un thème, ajoutez un nom et téléchargez les cartes.',
 		garminHeading: 'Comment utiliser Garmin Connect',
 		stravaHeading: 'Comment obtenir vos données Strava',
