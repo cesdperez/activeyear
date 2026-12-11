@@ -317,7 +317,9 @@ test.describe('Upload Flow', () => {
 				}
 			}).observe(document, { subtree: true, childList: true, characterData: true });
 		});
-		await gotoUpload(page);
+		// Not gotoUpload: a timer scheduled against the fake clock it installs fires early in real time.
+		await page.goto('/');
+		await expect(page.locator(`#${UPLOAD_ZONE_ID}`)).not.toHaveAttribute('aria-disabled', 'true');
 
 		await uploadFileWithoutTargetYear(page);
 		await expect(page.getByRole('alert')).not.toBeEmpty();
