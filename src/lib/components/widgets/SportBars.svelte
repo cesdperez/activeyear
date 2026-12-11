@@ -68,7 +68,9 @@
 			<div class="flex items-end justify-between gap-4">
 				<div class="flex min-w-0 items-center gap-3 text-[var(--color-text-primary)]">
 					<IconComponent class="shrink-0 {style.icon}" weight="bold" aria-hidden="true" />
-					<span class="stat-value truncate leading-none {style.name}">
+					<!-- truncate clips at the line box, and leading-none cuts descenders; the padding
+					     widens the clip box and the negative margin keeps the layout. -->
+					<span class="stat-value -mb-[0.2em] truncate pb-[0.2em] leading-none {style.name}">
 						{sport.rollup ? i18n.m.common.otherSports : i18n.m.common.sports[sport.type]}
 					</span>
 				</div>
