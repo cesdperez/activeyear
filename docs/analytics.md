@@ -7,7 +7,17 @@ The columns are `blob1` = event, `blob2` = value, `blob3` = Cloudflare's country
 Events and values:
 
 - `upload_success`: activity count bucket (`1-10`, `11-50`, `51-200`, `200+`)
-- `upload_error`: error type
+- `upload_error`: why the upload failed
+  - `invalid-extension`: not a `.csv`, `.json` or `.zip` file
+  - `zip-unreadable`: a zip that could not be opened (corrupt, encrypted or an unknown compression)
+  - `zip-missing-activities`: a zip without `activities.csv`
+  - `unrecognised`: a CSV no parser recognises
+  - `strava-unsupported-language`: a Strava export in a language the parser cannot read
+  - `rows-rejected`: no row could be read
+  - `no-activities-in-year`: rows read, none in the target year
+  - `invalid-saved-year`: a saved `.json` year that could not be loaded
+  - `read-failed`: the browser could not read the file
+  - Data from before these values used `unsupported-file-type` (now `invalid-extension` and the zip values) and `unsupported-format` (now `unrecognised` and `strava-unsupported-language`). The endpoint still accepts both from older open tabs.
 - `theme_selected`: theme
 - `export`: theme
 - `more_stats_opened`

@@ -9,9 +9,8 @@ import type {
 	YearFileResult
 } from '#lib/types/index.js';
 import { activityCountBucket, sportsCountBucket } from '#lib/utils/events.js';
-import { isSavedYearFileName, loadYearFile, unsupportedFileError } from '#lib/utils/yearFile.js';
+import { isSavedYearFileName, loadYearFile, readYearFile } from '#lib/utils/yearFile.js';
 import { describeSkippedRows } from '#lib/utils/uploadErrors.js';
-import { decodeText } from '#lib/utils/decodeText.js';
 import { TARGET_YEAR } from '#lib/constants/time.js';
 import { demoYear } from '#lib/data/demo.js';
 import { yearData } from './yearData.svelte.js';
@@ -59,24 +58,23 @@ class UploadStore {
 
 	async processFile(file: File) {
 		this.#pending = null;
-		const unsupported = unsupportedFileError(file.name);
-		if (unsupported) {
-			this.#fail('unsupported-file-type', unsupported);
-			return;
-		}
-
 		this.#status = 'parsing';
 		this.#error = null;
 
 		try {
-			const content = decodeText(await file.arrayBuffer());
-			const result = loadYearFile(file.name, content, TARGET_YEAR);
+			const read = await readYearFile(file);
+			if (read.type === 'failed') {
+				this.#fail(read.event, read.error);
+				return;
+			}
+			const { name, content } = read;
+			const result = loadYearFile(name, content, TARGET_YEAR);
 			if (result.type === 'failed') {
 				this.#fail(result.event, result.error, result.parseErrors);
 				return;
 			}
-			if (result.source === 'garmin' && !isSavedYearFileName(file.name)) {
-				this.#pending = { name: file.name, content, result };
+			if (result.source === 'garmin' && !isSavedYearFileName(name)) {
+				this.#pending = { name, content, result };
 				this.#status = 'garmin-units';
 				return;
 			}

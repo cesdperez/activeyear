@@ -1,11 +1,12 @@
 import {
 	EVENT_VALUES,
+	LEGACY_EVENT_VALUES,
 	MAX_EVENT_BODY_LENGTH,
 	type EventName,
 	type EventValue
 } from '#lib/constants/events.js';
 
-type ParsedEvent = { [E in EventName]: { ok: true; event: E; value: EventValue<E> } }[EventName];
+type ParsedEvent = { ok: true; event: EventName; value: string };
 type ParseError = {
 	ok: false;
 	error: {
@@ -29,12 +30,13 @@ export function parseEvent(body: string): ParsedEvent | ParseError {
 	if (typeof event !== 'string' || !Object.hasOwn(EVENT_VALUES, event))
 		return { ok: false, error: { type: 'unknown-event' } };
 	const value = inputValue === undefined && event === 'more_stats_opened' ? '' : inputValue;
-	if (
-		typeof value !== 'string' ||
-		!(EVENT_VALUES[event as EventName] as readonly string[]).includes(value)
-	)
+	const allowed: readonly string[] = [
+		...EVENT_VALUES[event as EventName],
+		...(LEGACY_EVENT_VALUES[event as EventName] ?? [])
+	];
+	if (typeof value !== 'string' || !allowed.includes(value))
 		return { ok: false, error: { type: 'invalid-value' } };
-	return { ok: true, event, value } as ParsedEvent;
+	return { ok: true, event: event as EventName, value };
 }
 
 export function activityCountBucket(count: number): EventValue<'upload_success'> {

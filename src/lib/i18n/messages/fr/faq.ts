@@ -63,7 +63,7 @@ export const faq: typeof en = {
 		{
 			text: 'Attendez l’e-mail avec le lien de téléchargement. Il arrive en général en quelques heures.'
 		},
-		{ text: 'Décompressez le fichier et importez activities.csv' }
+		{ text: 'Importez le .zip, ou le fichier activities.csv qu’il contient' }
 	],
 	stravaNote:
 		'Strava doit être réglé en anglais, espagnol, allemand, français, italien, néerlandais ou portugais.',

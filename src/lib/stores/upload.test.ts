@@ -5,6 +5,7 @@ import { yearData } from './yearData.svelte.js';
 import { highlightsStore } from './highlights.svelte.js';
 import { track } from '#lib/analytics/track.js';
 import { TARGET_YEAR } from '../constants/time.js';
+import { makeZip } from '#lib/utils/zipFixture.js';
 vi.mock('#lib/analytics/track.js', () => ({ track: vi.fn() }));
 describe('upload', () => {
 	beforeEach(() => {
@@ -32,14 +33,39 @@ describe('upload', () => {
 
 		expect(uploadStore.status).toBe('error');
 		expect(uploadStore.error).toEqual({ type: 'invalid-extension' });
-		expect(track).toHaveBeenCalledExactlyOnceWith('upload_error', 'unsupported-file-type');
+		expect(track).toHaveBeenCalledExactlyOnceWith('upload_error', 'invalid-extension');
 	});
 
-	it('asks to unzip a .zip export', async () => {
+	it.each(['export_123.zip', 'activities.csv'])(
+		'loads activities.csv from a Strava export zip named %s',
+		async (name) => {
+			const zip = makeZip([
+				{ name: 'profile.csv', data: 'Athlete ID\n1' },
+				{ name: 'export_123/activities.csv', data: stravaCsv }
+			]);
+
+			await uploadStore.processFile(new File([zip], name));
+
+			expect(uploadStore.status).toBe('ready');
+			expect(yearData.source).toBe('strava');
+			expect(yearData.activities).toHaveLength(1);
+		}
+	);
+
+	it('asks for activities.csv when a zip has none', async () => {
+		await uploadStore.processFile(
+			new File([makeZip([{ name: 'profile.csv', data: 'x' }])], 'export.zip')
+		);
+
+		expect(uploadStore.error).toEqual({ type: 'zip-missing-activities' });
+		expect(track).toHaveBeenCalledExactlyOnceWith('upload_error', 'zip-missing-activities');
+	});
+
+	it('rejects a zip it cannot open', async () => {
 		await uploadStore.processFile(new File(['PK'], 'export_123.zip'));
 
-		expect(uploadStore.error).toEqual({ type: 'zip-archive' });
-		expect(track).toHaveBeenCalledExactlyOnceWith('upload_error', 'unsupported-file-type');
+		expect(uploadStore.error).toEqual({ type: 'zip-unreadable' });
+		expect(track).toHaveBeenCalledExactlyOnceWith('upload_error', 'zip-unreadable');
 	});
 
 	it('loads a saved JSON year', async () => {
@@ -67,7 +93,7 @@ describe('upload', () => {
 
 		expect(uploadStore.status).toBe('error');
 		expect(uploadStore.error).toEqual({ type: 'unrecognised' });
-		expect(track).toHaveBeenCalledExactlyOnceWith('upload_error', 'unsupported-format');
+		expect(track).toHaveBeenCalledExactlyOnceWith('upload_error', 'unrecognised');
 	});
 
 	it.each([
@@ -191,3 +217,5 @@ function csvFile(content: string): File {
 function garminCsv(date: string): string {
 	return `Activity Type,Date,Title,Distance,Calories,Time,Total Ascent\nRunning,${date},Run,10.0,600,00:50:00,100`;
 }
+
+const stravaCsv = `Activity ID,Activity Date,Activity Name,Activity Type,Elapsed Time,Distance\n1,"Mar 1, ${TARGET_YEAR}, 8:00:00 AM",Run,Run,3000,10000`;

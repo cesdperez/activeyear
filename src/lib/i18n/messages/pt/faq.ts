@@ -59,7 +59,7 @@ export const faq: typeof en = {
 			text: 'Em “Download or Delete Your Account” (Baixar ou excluir sua conta), clique em “Get Started” (Começar) e depois em “Request your archive” (Solicitar seu arquivo)'
 		},
 		{ text: 'Aguarde o e-mail com o link de download. Ele costuma chegar em poucas horas.' },
-		{ text: 'Descompacte o arquivo e envie activities.csv' }
+		{ text: 'Envie o .zip, ou o activities.csv que está dentro dele' }
 	],
 	stravaNote:
 		'O Strava deve estar configurado em inglês, espanhol, alemão, francês, italiano, holandês ou português.',

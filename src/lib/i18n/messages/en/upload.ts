@@ -11,9 +11,11 @@ export const upload = {
 	privacy: 'Your data never leaves this browser',
 	retry: 'Click to try again',
 	analyzing: 'Analyzing activities...',
-	invalidExtension: 'Please upload a CSV or saved .json file.',
-	zipArchive:
-		'This is a .zip file. Unzip your Strava export and upload its activities.csv, or upload the Activities CSV from Garmin Connect.',
+	invalidExtension: 'Please upload a CSV, a Strava export .zip or a saved .json file.',
+	zipUnreadable:
+		"We couldn't open this .zip file. Download your Strava archive again, or unzip it and upload its activities.csv.",
+	zipMissingActivities:
+		'This .zip has no activities.csv. Upload the .zip of your Strava account export, or the Activities CSV from Garmin Connect.',
 	unrecognised:
 		"We couldn't recognise this file. Upload the Activities CSV from Garmin Connect or activities.csv from your Strava account export in English, Spanish, German, French, Italian, Dutch or Portuguese.",
 	stravaUnsupportedLanguage:

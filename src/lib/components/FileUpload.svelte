@@ -89,7 +89,7 @@
 <input
 	bind:this={fileInput}
 	type="file"
-	accept=".csv,.json"
+	accept=".csv,.json,.zip"
 	class="hidden"
 	onchange={handleFileSelect}
 	id="file-upload"

@@ -5,8 +5,11 @@ describe('parseEvent', () => {
 	const values = {
 		upload_success: ['1-10', '11-50', '51-200', '200+'],
 		upload_error: [
-			'unsupported-file-type',
-			'unsupported-format',
+			'invalid-extension',
+			'zip-unreadable',
+			'zip-missing-activities',
+			'unrecognised',
+			'strava-unsupported-language',
 			'rows-rejected',
 			'no-activities-in-year',
 			'invalid-saved-year',
@@ -28,6 +31,12 @@ describe('parseEvent', () => {
 				expect(parseEvent(JSON.stringify({ event, value })).ok).toBe(false);
 		});
 	}
+	it.each(['unsupported-file-type', 'unsupported-format'])(
+		'accepts the legacy upload_error value %s',
+		(value) => {
+			expect(parseEvent(JSON.stringify({ event: 'upload_error', value })).ok).toBe(true);
+		}
+	);
 	it('accepts omitted value only for more_stats_opened', () => {
 		expect(parseEvent('{"event":"more_stats_opened"}')).toEqual({
 			ok: true,

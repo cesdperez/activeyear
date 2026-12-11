@@ -52,7 +52,7 @@ export const faq = {
 		},
 		{ text: 'Under Download or Delete Your Account, click Get Started, then Request your archive' },
 		{ text: 'Wait for the email with the download link. It usually arrives within a few hours.' },
-		{ text: 'Unzip it and upload activities.csv' }
+		{ text: 'Upload the .zip, or activities.csv from inside it' }
 	],
 	stravaNote:
 		'Strava must be set to English, Spanish, German, French, Italian, Dutch or Portuguese.',

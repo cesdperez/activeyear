@@ -114,7 +114,8 @@ export type UploadError =
 	| {
 			type:
 				| 'invalid-extension'
-				| 'zip-archive'
+				| 'zip-unreadable'
+				| 'zip-missing-activities'
 				| 'unrecognised'
 				| 'strava-unsupported-language'
 				| 'unknown-failure';

@@ -59,7 +59,7 @@ export const faq: typeof en = {
 			text: 'Klik onder “Download or Delete Your Account” (Je account downloaden of verwijderen) op “Get Started” (Aan de slag) en daarna op “Request your archive” (Je archief aanvragen)'
 		},
 		{ text: 'Wacht op de e-mail met de downloadlink. Die komt meestal binnen een paar uur.' },
-		{ text: 'Pak het bestand uit en upload activities.csv' }
+		{ text: 'Upload de .zip, of de activities.csv daaruit' }
 	],
 	stravaNote:
 		'Stel de taal van Strava in op Engels, Spaans, Duits, Frans, Italiaans, Nederlands of Portugees.',

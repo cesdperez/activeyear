@@ -21,19 +21,8 @@ describe('year file loading', () => {
 	it('rejects unsupported extensions without parse errors', () => {
 		expect(loadYearFile('file.txt', '', year)).toEqual({
 			type: 'failed',
-			event: 'unsupported-file-type',
+			event: 'invalid-extension',
 			error: { type: 'invalid-extension' }
-		});
-	});
-
-	it.each([
-		['export.zip', 'PK\u0003\u0004'],
-		['activities.csv', 'PK\u0003\u0004\u0014\u0000']
-	])('asks to unzip %s', (name, content) => {
-		expect(loadYearFile(name, content, year)).toEqual({
-			type: 'failed',
-			event: 'unsupported-file-type',
-			error: { type: 'zip-archive' }
 		});
 	});
 
@@ -69,7 +58,7 @@ describe('year file loading', () => {
 	it('reports unrecognised CSV with parse errors', () => {
 		expect(loadYearFile('scores.csv', 'name,score\nAna,3', year)).toEqual({
 			type: 'failed',
-			event: 'unsupported-format',
+			event: 'unrecognised',
 			error: { type: 'unrecognised' },
 			parseErrors: [expect.objectContaining({ type: 'unsupported-format' })]
 		});

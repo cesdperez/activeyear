@@ -164,7 +164,8 @@ describe('upload error copy', () => {
 	const skipped = { count: 2, reason: 'invalid-date', exampleRow: 3 } as const;
 	const errors: UploadError[] = [
 		{ type: 'invalid-extension' },
-		{ type: 'zip-archive' },
+		{ type: 'zip-unreadable' },
+		{ type: 'zip-missing-activities' },
 		{ type: 'unrecognised' },
 		{ type: 'strava-unsupported-language' },
 		{ type: 'unknown-failure' },

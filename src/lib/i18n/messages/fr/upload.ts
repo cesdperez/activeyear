@@ -13,9 +13,12 @@ export const upload: typeof en = {
 	privacy: 'Vos données ne quittent jamais ce navigateur',
 	retry: 'Cliquez pour réessayer',
 	analyzing: 'Analyse des activités...',
-	invalidExtension: 'Veuillez importer un fichier CSV ou .json enregistré.',
-	zipArchive:
-		'Ceci est un fichier .zip. Décompressez votre export Strava et importez son fichier activities.csv, ou importez le CSV des activités Garmin Connect.',
+	invalidExtension:
+		'Veuillez importer un fichier CSV, un export Strava en .zip ou un fichier .json enregistré.',
+	zipUnreadable:
+		'Impossible d’ouvrir ce fichier .zip. Téléchargez à nouveau votre archive Strava, ou décompressez-la et importez son fichier activities.csv.',
+	zipMissingActivities:
+		'Ce .zip ne contient pas de fichier activities.csv. Importez le .zip de l’export de votre compte Strava, ou le CSV des activités Garmin Connect.',
 	unrecognised:
 		'Nous n’avons pas reconnu ce fichier. Importez le CSV des activités Garmin Connect ou activities.csv de votre export Strava en anglais, espagnol, allemand, français, italien, néerlandais ou portugais.',
 	stravaUnsupportedLanguage:

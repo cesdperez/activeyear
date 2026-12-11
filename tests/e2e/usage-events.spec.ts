@@ -50,7 +50,7 @@ test('records upload errors', async ({ page }) => {
 	});
 	await expect
 		.poll(() => payloads.map((payload) => JSON.parse(payload)))
-		.toEqual([{ event: 'upload_error', value: 'unsupported-file-type' }]);
+		.toEqual([{ event: 'upload_error', value: 'invalid-extension' }]);
 });
 
 test('records support link placements in order', async ({ page }) => {

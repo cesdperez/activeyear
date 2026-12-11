@@ -74,8 +74,10 @@ export function uploadErrorMessage(error: UploadError, locale: Locale): string {
 	switch (error.type) {
 		case 'invalid-extension':
 			return m.invalidExtension;
-		case 'zip-archive':
-			return m.zipArchive;
+		case 'zip-unreadable':
+			return m.zipUnreadable;
+		case 'zip-missing-activities':
+			return m.zipMissingActivities;
 		case 'unrecognised':
 			return m.unrecognised;
 		case 'strava-unsupported-language':
