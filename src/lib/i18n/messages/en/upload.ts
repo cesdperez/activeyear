@@ -14,6 +14,8 @@ export const upload = {
 	invalidExtension: 'Please upload a CSV, a Strava export .zip or a saved .json file.',
 	zipUnreadable:
 		"We couldn't open this .zip file. Download your Strava archive again, or unzip it and upload its activities.csv.",
+	zipUnsupportedBrowser:
+		"This browser can't open .zip files. Update your browser, or unzip the Strava archive and upload its activities.csv.",
 	zipMissingActivities:
 		'This .zip has no activities.csv. Upload the .zip of your Strava account export, or the Activities CSV from Garmin Connect.',
 	unrecognised:

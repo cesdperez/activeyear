@@ -1,6 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { serializeSavedYear } from './savedYear.js';
-import { hasYearFileExtension, loadYearFile } from './yearFile.js';
+import { hasYearFileExtension, loadYearFile, readYearFile } from './yearFile.js';
+import { makeZip } from './zipFixture.js';
 
 const year = 2025;
 const header = 'Activity Type,Date,Title,Distance,Calories,Time,Total Ascent';
@@ -105,6 +106,40 @@ describe('year file loading', () => {
 			cutShort: null,
 			activities: [expect.objectContaining({ title: 'Run', distance: 10 })],
 			parseErrors: [expect.objectContaining({ type: 'invalid-date' })]
+		});
+	});
+});
+
+describe('year file reading', () => {
+	afterEach(() => vi.unstubAllGlobals());
+
+	it('opens a zip saved under a .csv name without reading the whole file first', async () => {
+		const zip = makeZip([{ name: 'activities.csv', data: 'Activity Date\n' }]);
+		const file = new File([zip], 'export.csv');
+		const readWhole = vi.spyOn(file, 'arrayBuffer');
+		expect(await readYearFile(file)).toEqual({
+			type: 'read',
+			name: 'activities.csv',
+			content: 'Activity Date\n'
+		});
+		expect(readWhole).not.toHaveBeenCalled();
+	});
+
+	it('finds activities.csv under a backslash path', async () => {
+		const zip = makeZip([{ name: 'export_1\\activities.csv', data: 'Activity Date\n' }]);
+		expect(await readYearFile(new File([zip], 'export.zip'))).toMatchObject({
+			type: 'read',
+			name: 'activities.csv'
+		});
+	});
+
+	it('asks for a newer browser when it cannot inflate the zip', async () => {
+		vi.stubGlobal('DecompressionStream', undefined);
+		const zip = makeZip([{ name: 'activities.csv', data: 'Activity Date\n' }]);
+		expect(await readYearFile(new File([zip], 'export.zip'))).toEqual({
+			type: 'failed',
+			event: 'zip-unsupported-browser',
+			error: { type: 'zip-unsupported-browser' }
 		});
 	});
 });

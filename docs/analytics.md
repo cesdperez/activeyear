@@ -10,6 +10,7 @@ Events and values:
 - `upload_error`: why the upload failed
   - `invalid-extension`: not a `.csv`, `.json` or `.zip` file
   - `zip-unreadable`: a zip that could not be opened (corrupt, encrypted or an unknown compression)
+  - `zip-unsupported-browser`: a compressed zip in a browser without `DecompressionStream('deflate-raw')` (Safari before 16.4)
   - `zip-missing-activities`: a zip without `activities.csv`
   - `unrecognised`: a CSV no parser recognises
   - `strava-unsupported-language`: a Strava export in a language the parser cannot read

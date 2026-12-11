@@ -76,6 +76,8 @@ export function uploadErrorMessage(error: UploadError, locale: Locale): string {
 			return m.invalidExtension;
 		case 'zip-unreadable':
 			return m.zipUnreadable;
+		case 'zip-unsupported-browser':
+			return m.zipUnsupportedBrowser;
 		case 'zip-missing-activities':
 			return m.zipMissingActivities;
 		case 'unrecognised':

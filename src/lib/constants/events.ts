@@ -7,6 +7,7 @@ export const EVENT_VALUES = {
 	upload_error: [
 		'invalid-extension',
 		'zip-unreadable',
+		'zip-unsupported-browser',
 		'zip-missing-activities',
 		'unrecognised',
 		'strava-unsupported-language',

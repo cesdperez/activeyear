@@ -17,6 +17,8 @@ export const upload: typeof en = {
 		'Sube un archivo CSV, un .zip de exportación de Strava o un archivo .json guardado.',
 	zipUnreadable:
 		'No pudimos abrir este archivo .zip. Descarga de nuevo tu archivo de Strava, o descomprímelo y sube su activities.csv.',
+	zipUnsupportedBrowser:
+		'Este navegador no puede abrir archivos .zip. Actualiza tu navegador, o descomprime el archivo de Strava y sube su activities.csv.',
 	zipMissingActivities:
 		'Este .zip no tiene activities.csv. Sube el .zip de la exportación de tu cuenta de Strava, o el CSV de actividades de Garmin Connect.',
 	unrecognised:

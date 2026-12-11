@@ -165,6 +165,7 @@ describe('upload error copy', () => {
 	const errors: UploadError[] = [
 		{ type: 'invalid-extension' },
 		{ type: 'zip-unreadable' },
+		{ type: 'zip-unsupported-browser' },
 		{ type: 'zip-missing-activities' },
 		{ type: 'unrecognised' },
 		{ type: 'strava-unsupported-language' },

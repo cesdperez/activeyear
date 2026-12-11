@@ -23,7 +23,7 @@ function failed(error: UploadError & { type: FailedYearFile['event'] }): FailedY
 	return { type: 'failed', event: error.type, error };
 }
 
-const basename = (path: string) => path.slice(path.lastIndexOf('/') + 1);
+const basename = (path: string) => path.split(/[/\\]/).pop() ?? path;
 
 async function readZippedActivities(file: Blob): Promise<YearFileText> {
 	const entry = await readZipEntry(
@@ -32,6 +32,7 @@ async function readZippedActivities(file: Blob): Promise<YearFileText> {
 	);
 	if (entry.type === 'missing') return failed({ type: 'zip-missing-activities' });
 	if (entry.type === 'unreadable') return failed({ type: 'zip-unreadable' });
+	if (entry.type === 'unsupported') return failed({ type: 'zip-unsupported-browser' });
 	return { type: 'read', name: basename(entry.path), content: decodeText(entry.bytes) };
 }
 
@@ -39,9 +40,10 @@ async function readZippedActivities(file: Blob): Promise<YearFileText> {
 export async function readYearFile(file: File): Promise<YearFileText> {
 	if (/\.zip$/i.test(file.name)) return readZippedActivities(file);
 	if (!hasYearFileExtension(file.name)) return failed({ type: 'invalid-extension' });
-	const bytes = new Uint8Array(await file.arrayBuffer());
 	// Some browsers and tools save a zip under a .csv name.
-	if (hasZipSignature(bytes)) return readZippedActivities(file);
+	if (hasZipSignature(new Uint8Array(await file.slice(0, 4).arrayBuffer())))
+		return readZippedActivities(file);
+	const bytes = new Uint8Array(await file.arrayBuffer());
 	return { type: 'read', name: file.name, content: decodeText(bytes) };
 }
 
