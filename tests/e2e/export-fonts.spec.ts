@@ -113,7 +113,15 @@ test.describe('Export fonts', () => {
 		expect(mismatches).toEqual([]);
 	});
 
-	test('export explains fonts that cannot load and saves nothing', async ({ page }) => {
+	test('export explains fonts that cannot load, saves nothing and reports it', async ({ page }) => {
+		await page.addInitScript(() => {
+			Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false });
+		});
+		const events: unknown[] = [];
+		await page.route('**/api/event', async (route) => {
+			events.push(JSON.parse(route.request().postData() ?? ''));
+			await route.fulfill({ status: 204 });
+		});
 		await page.route(/\.woff2?$/, (route) => route.abort());
 		await page.goto('/');
 		await loadDemo(page);
@@ -124,6 +132,9 @@ test.describe('Export fonts', () => {
 
 		await expect(page.getByRole('alert')).toContainText(/fallback fonts/i);
 		expect(downloaded).toBe(false);
+		await expect
+			.poll(() => events)
+			.toContainEqual({ event: 'client_error', value: 'export-fonts' });
 	});
 
 	test('export can go ahead with fallback fonts when the app fonts cannot load', async ({
