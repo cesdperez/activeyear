@@ -20,7 +20,8 @@ describe('parseEvent', () => {
 		export: ['neon', 'minimalist', 'retro', 'classic', 'synthwave', 'lightmile'],
 		support_clicked: ['export', 'footer', 'floating'],
 		more_stats_opened: [''],
-		sports_count: ['1', '2', '3-5', '6+']
+		sports_count: ['1', '2', '3-5', '6+'],
+		client_error: ['uncaught', 'unhandled-rejection', 'export-failed', 'export-fonts']
 	};
 	for (const [event, allowed] of Object.entries(values)) {
 		it(`accepts allowed values for ${event}`, () => {

@@ -24,6 +24,11 @@ Events and values:
 - `more_stats_opened`
 - `sports_count`: bucket (`1`, `2`, `3-5`, `6+`)
 - `support_clicked`: placement (`export`, `footer`, `floating`)
+- `client_error`: where the client hit an error, at most once per value per page load. No message or stack is sent.
+  - `uncaught`: an error thrown outside a handler, from SvelteKit's `handleError` or the window `error` event. Cross-origin "Script error." events carry no error and are skipped.
+  - `unhandled-rejection`: a promise rejection nothing caught
+  - `export-failed`: card export failed
+  - `export-fonts`: card export stopped because the theme fonts did not load
 
 ## Weekly summary
 

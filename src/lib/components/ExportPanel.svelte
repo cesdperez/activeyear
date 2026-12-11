@@ -2,6 +2,7 @@
 	import { i18n } from '#lib/i18n/i18n.svelte.js';
 	import { onDestroy, tick } from 'svelte';
 	import { track } from '#lib/analytics/track.js';
+	import { reportClientError } from '#lib/analytics/clientErrors.js';
 	import { exportSettings } from '#lib/stores/exportSettings.svelte.js';
 	import { exportLock } from '#lib/stores/exportLock.svelte.js';
 	import { highlightsStore } from '#lib/stores/highlights.svelte.js';
@@ -98,10 +99,10 @@
 				confirming = true;
 				confirmationTimer = setTimeout(() => (confirming = false), CONFIRMATION_MS);
 			} catch (error) {
+				const fontsUnavailable = error instanceof FontsUnavailableError;
+				reportClientError(fontsUnavailable ? 'export-fonts' : 'export-failed');
 				exportStatus = null;
-				exportError = {
-					type: error instanceof FontsUnavailableError ? 'fontsUnavailable' : 'failed'
-				};
+				exportError = { type: fontsUnavailable ? 'fontsUnavailable' : 'failed' };
 			}
 		});
 	}

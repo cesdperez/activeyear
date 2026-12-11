@@ -20,7 +20,8 @@ export const EVENT_VALUES = {
 	export: THEMES,
 	support_clicked: ['export', 'footer', 'floating'],
 	more_stats_opened: [''],
-	sports_count: ['1', '2', '3-5', '6+']
+	sports_count: ['1', '2', '3-5', '6+'],
+	client_error: ['uncaught', 'unhandled-rejection', 'export-failed', 'export-fonts']
 } as const;
 
 // Open tabs of builds from before upload errors named their cause still send these.
