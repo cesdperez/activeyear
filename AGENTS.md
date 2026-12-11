@@ -33,7 +33,7 @@ After changes, run `pnpm check && pnpm test:run`.
 - **Imports**: `#lib/...` for `src/lib` (the `package.json` imports alias), and a `.js` extension on local imports (`from './format.js'`). Files node runs directly (`scripts/*.ts`, `src/params.ts`) import with `.ts`.
 - **Types**: shared types go in `src/lib/types/index.ts`.
 - **Constants**: UPPER_SNAKE_CASE in `src/lib/constants/`. The season year is `TARGET_YEAR` in `src/lib/constants/time.ts`; derive year copy from it, never a literal year. When it changes, regenerate social preview images with `pnpm og-image` while `pnpm preview` runs, and refresh visual export baselines because cards print the year.
-- **Functions**: single level of abstraction. Keep `src/lib/utils` pure; the download and font helpers in `utils/export.ts` and `utils/fonts.ts` are the DOM exceptions.
+- **Functions**: single level of abstraction. Keep `src/lib/utils` pure. The exceptions are the download and font helpers in `utils/export.ts` and `utils/fonts.ts`, which touch the DOM, and the file readers `utils/zip.ts` and `readYearFile` in `utils/yearFile.ts`, which read uploaded files with browser APIs.
 - **Error types**: discriminated unions (`type: 'error-code'`).
 - **Comments**: only the non-obvious why.
 
