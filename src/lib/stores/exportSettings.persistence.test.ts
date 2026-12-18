@@ -3,6 +3,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('$app/env', () => ({ browser: true }));
 vi.mock('#lib/analytics/track.js', () => ({ track: vi.fn() }));
 
+// A cold transform of the stores outlasts the test timeout, so do it during collection.
+await import('./upload.svelte.js');
+
 describe('theme persistence', () => {
 	const getItem = vi.fn();
 	const setItem = vi.fn();
